@@ -109,7 +109,15 @@ AUDIO_DLKM += audio_hdmi.ko
 AUDIO_DLKM += audio_stub.ko
 AUDIO_DLKM += audio_native.ko
 AUDIO_DLKM += audio_machine_msmnile.ko
-AUDIO_DLKM += v4l2loopback.ko
+AUDIO_DLKM += audio_gecko_core.ko
+AUDIO_DLKM += audio_pkt.ko
+AUDIO_DLKM += audio_gpr.ko
+AUDIO_DLKM += audio_prm.ko
+AUDIO_DLKM += audio_gecko_ion.ko
+AUDIO_DLKM += audio_gecko_adsp_loader.ko
+AUDIO_DLKM += audio_gecko_platform.ko
+AUDIO_DLKM += audio_gecko_machine_msmnile.ko
+
 PRODUCT_PACKAGES += $(AUDIO_DLKM)
 
 # HS-I2S DLKM

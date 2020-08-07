@@ -110,7 +110,15 @@ BOARD_VENDOR_KERNEL_MODULES := \
     $(KERNEL_MODULES_OUT)/audio_stub.ko \
     $(KERNEL_MODULES_OUT)/audio_native.ko \
     $(KERNEL_MODULES_OUT)/audio_machine_msmnile.ko \
-    $(KERNEL_MODULES_OUT)/hsi2s.ko
+    $(KERNEL_MODULES_OUT)/hsi2s.ko \
+    $(KERNEL_MODULES_OUT)/audio_gecko_core.ko \
+    $(KERNEL_MODULES_OUT)/audio_pkt.ko \
+    $(KERNEL_MODULES_OUT)/audio_gpr.ko \
+    $(KERNEL_MODULES_OUT)/audio_prm.ko \
+    $(KERNEL_MODULES_OUT)/audio_gecko_ion.ko \
+    $(KERNEL_MODULES_OUT)/audio_gecko_adsp_loader.ko \
+    $(KERNEL_MODULES_OUT)/audio_gecko_platform.ko \
+    $(KERNEL_MODULES_OUT)/audio_gecko_machine_msmnile.ko
     #$(KERNEL_MODULES_OUT)/wil6210.ko \
     #$(KERNEL_MODULES_OUT)/msm_11ad_proxy.ko \
     #$(KERNEL_MODULES_OUT)/emac_dwc_eqos.ko
