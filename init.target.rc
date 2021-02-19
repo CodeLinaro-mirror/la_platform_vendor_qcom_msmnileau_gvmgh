@@ -37,6 +37,7 @@ on early-init
     write /proc/sys/kernel/sched_boost 1
     symlink /data/tombstones /tombstones
     write /sys/kernel/debug/bootkpi/kpi_values "M - INITRC Userspace Start"
+    write /sys/bus/platform/devices/c80000.qcom,qup_uart/power/control "on"
 
 on init
     mkdir /mnt/vendor/dvr_ctl 0755 system system
