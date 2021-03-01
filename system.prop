@@ -87,6 +87,7 @@ ro.bluetooth.wipower=false
 persist.vendor.service.bt.a2dp.sink=true
 persist.vendor.btstack.enable.splita2dp=false
 persist.vendor.service.bdroid.sibs=false
+persist.vendor.service.bdroid.soc.alwayson=true
 
 #system prop for Hardware type Automotive
 ro.hardware.type=automotive
