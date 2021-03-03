@@ -201,3 +201,6 @@ persist.vendor.car.lpm=true
 
 # default wifi country code
 ro.boot.wificountrycode=us
+
+#set qc audio framework to elite by default
+persist.sys.audio.framework=casa
