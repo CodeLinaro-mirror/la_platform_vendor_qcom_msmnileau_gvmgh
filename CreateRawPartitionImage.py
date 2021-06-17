@@ -30,51 +30,48 @@
 # Create a partition image suitable for programming onto the target
 # Parsed by RawPartitionReadHeader in emmc-guest_image_loader_as0.c
 #
-
 import argparse
 import os
 import sys
+import tempfile
 
-
-def to_bytes(n, length, byteorder='big'):
-    if sys.version_info < (3,0):
-        h = '%x' % n
-        s = ('0'*(len(h) % 2) + h).zfill(length*2).decode('hex')
-        return s if byteorder == 'big' else s[::-1]
-    else:
-        return n.to_bytes(length, byteorder)
+if sys.version_info < (3,0):
+    print('This script requires Python 3 or greater')
+    sys.exit(1)
 
 def CreatePartitionImage(outfp, infp, infpzipped, sigfp):
     '''Create a partition image in outName containing inName
     and sigName files.'''
-    print(outfp)
+
     inStat = os.fstat(infp.fileno())
     sigStat = os.fstat(sigfp.fileno())
     # Both input and signature files should start at a multiple of
     # fileAlignment. Must be a power of two and a multiple of the
     # sector size of the storage media
-    fileAlignment = 512
+    fileAlignment = 4096
 
     # Write out the header bytes
     # Magic number
     outfp.write(b'\x69\x92\x31\x7b')
     # Version of header format
-    outfp.write(to_bytes(1, 4, byteorder='little'))
+    #  Version 1: 512 byte sectors assumed
+    #  Version 2: Up to 4096 byte sectors supported
+    outfp.write((2).to_bytes(4, byteorder='little'))
     # Is the input file gzipped?
-    outfp.write(to_bytes(infpzipped, 4, byteorder='little'))
+    outfp.write(infpzipped.to_bytes(4, byteorder='little'))
     # Offset of the input file
-    outfp.write(to_bytes(fileAlignment, 4, byteorder='little'))
+    outfp.write(fileAlignment.to_bytes(4, byteorder='little'))
     # Length of the input file
-    outfp.write(to_bytes(inStat.st_size, 4, byteorder='little'))
+    outfp.write(inStat.st_size.to_bytes(4, byteorder='little'))
     # Offset of the signature file is the header size,
     # plus the input file size, rounded up to the nearest
     # multiple of fileAlignment
     sigOff = fileAlignment + inStat.st_size
     sigOff += (fileAlignment - 1)
     sigOff &= ~(fileAlignment - 1)
-    outfp.write(to_bytes(sigOff, 4, byteorder='little'))
+    outfp.write(sigOff.to_bytes(4, byteorder='little'))
     # Length of the signature file
-    outfp.write(to_bytes(sigStat.st_size, 4, byteorder='little'))
+    outfp.write(sigStat.st_size.to_bytes(4, byteorder='little'))
 
     # Write out the input file
     outfp.seek(fileAlignment)
@@ -98,18 +95,17 @@ def CreatePartitionImage(outfp, infp, infpzipped, sigfp):
 
     outfp.close()
 
-    if sys.version_info < (3,0):
-        print("Raw Image Created. please verify")
 
 if __name__ == "__main__":
-    argparser = argparse.ArgumentParser(description='Bundle a file and a signature into a partition image suitable for loading with emmc_guest_image_loader. Store the image to the board using fastboot.')
+    argparser = argparse.ArgumentParser(description='Bundle a file and a signature into a partition image suitable for loading with storage-guest_image_loader. Store the image to the board using fastboot.')
 
     argparser.add_argument('output', help='Output filename',
                            type=argparse.FileType('w+b'))
     argparser.add_argument('input',  help='Input filename',
                            type=argparse.FileType('rb'))
-    argparser.add_argument('signature', help='Signature of INPUT',
-                           type=argparse.FileType('rb'))
+    argparser.add_argument('signature', help='Signature of INPUT (optional)',
+                           type=argparse.FileType('rb'),
+                           nargs='?', default=tempfile.TemporaryFile())
     argparser.add_argument('--gz', help='Input file is in gzip format',
                            action='store_true')
 
