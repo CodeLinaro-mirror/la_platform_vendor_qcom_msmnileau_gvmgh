@@ -31,7 +31,7 @@ on early-init
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules stub_dlkm spf_machine_dlkm
     write /proc/sys/kernel/sched_boost 1
     symlink /data/tombstones /tombstones
-    write /sys/kernel/bootkpi/kpi_values "M - INITRC Userspace Start"
+    write /sys/kernel/boot_kpi/kpi_values "M - INITRC Userspace Start"
 
 on init
     write /dev/stune/foreground/schedtune.sched_boost_no_override 1
@@ -101,19 +101,19 @@ on boot
     chmod 0660 /dev/cpuset/camera-daemon/tasks
 
 on property:init.svc.zygote=running
-    write /sys/kernel/bootkpi/kpi_values "M - USER Zygote Start"
+    write /sys/kernel/boot_kpi/kpi_values "M - USER Zygote Start"
 
 on property:init.svc.bootanim=running
-    write /sys/kernel/bootkpi/kpi_values "K - USER Boot Animation Start"
+    write /sys/kernel/boot_kpi/kpi_values "K - USER Boot Animation Start"
 
 on property:init.svc.media=running
-    write /sys/kernel/bootkpi/kpi_values "M - USER MediaServer Start"
+    write /sys/kernel/boot_kpi/kpi_values "M - USER MediaServer Start"
 
 on property:sys.boot_completed=1
-    write /sys/kernel/bootkpi/kpi_values "K - USER Android Boot Complete"
+    write /sys/kernel/boot_kpi/kpi_values "K - USER Android Boot Complete"
 
 on property:init.svc.surfaceflinger=running
-    write /sys/kernel/bootkpi/kpi_values "M - USER SurfaceFlinger Start"
+    write /sys/kernel/boot_kpi/kpi_values "M - USER SurfaceFlinger Start"
 
 #USB controller configuration
     setprop vendor.usb.rndis.func.name "gsi"
