@@ -205,9 +205,6 @@ persist.vendor.car.lpm=true
 # default wifi country code
 ro.boot.wificountrycode=us
 
-#set qc audio framework to elite by default
-persist.sys.audio.framework=casa
-
 # The property "persist.bluetooth.enablenewavrcp" is introduced in AOSP.
 # See commit e63f6d6bda16bd94d43537fc5db754a103c6a757
 # (1) If the property is set as true, it indicates that AVRCP(TG) is enabled.
