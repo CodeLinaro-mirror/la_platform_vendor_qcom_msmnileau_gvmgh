@@ -253,6 +253,9 @@ PRODUCT_PACKAGES += android.hardware.health@2.1-service \
 #add vndservicemanager
 PRODUCT_PACKAGES += vndservicemanager
 
+# privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
+PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
+
 ###################################################################################
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
