@@ -39,6 +39,12 @@ PRODUCT_DEVICE := msmnile_gvmgh
 PRODUCT_BRAND := qti
 PRODUCT_MODEL := msmnile_gvmgh for arm64
 
+# diag-router
+ifeq ($(strip $(TARGET_BUILD_VARIANT)),user)
+    TARGET_HAS_DIAG_ROUTER := false
+else
+    TARGET_HAS_DIAG_ROUTER := true
+endif
 
 # Sensor conf files
 PRODUCT_COPY_FILES += \
