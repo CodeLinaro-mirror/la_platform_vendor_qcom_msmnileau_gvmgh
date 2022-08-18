@@ -308,6 +308,11 @@ PRODUCT_PACKAGES += vndservicemanager
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
 
+#namespace definition for software omx plugin
+SOONG_CONFIG_NAMESPACES += soft_omx
+SOONG_CONFIG_soft_omx += disable_soft_omx_flac_dec
+SOONG_CONFIG_soft_omx_disable_soft_omx_flac_dec := true
+
 ###################################################################################
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
