@@ -24,6 +24,11 @@
 # WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+#
+#Changes from Qualcomm Innovation Center are provided under the following license:
+#
+#Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved.
+#SPDX-License-Identifier: BSD-3-Clause-Clear
 
 # filename              partition
 
@@ -33,6 +38,11 @@ sbl1.mbn                /dev/block/platform/bootdevice/by-name/sbl1
 tz.mbn                  /dev/block/platform/bootdevice/by-name/tz
 rpm.mbn                 /dev/block/platform/bootdevice/by-name/rpm
 emmc_appsboot.mbn       /dev/block/platform/bootdevice/by-name/aboot
+vbmeta.img              /dev/block/bootdevice/by-name/vbmeta
+vbmeta_system.img       /dev/block/bootdevice/by-name/vbmeta_system
+dtbo.img                /dev/block/bootdevice/by-name/dtbo
+vm-linux.img            /dev/block/bootdevice/by-name/vm-linux
+vm-system.img           /dev/block/bootdevice/by-name/vm-system
 
 # filename + .bak       backup partition
 
@@ -40,6 +50,10 @@ sbl1.mbn.bak            /dev/block/platform/bootdevice/by-name/sbl1bak
 tz.mbn.bak              /dev/block/platform/bootdevice/by-name/tzbak
 rpm.mbn.bak             /dev/block/platform/bootdevice/by-name/rpmbak
 emmc_appsboot.mbn.bak   /dev/block/platform/bootdevice/by-name/abootbak
+vbmeta.img.bak          /dev/block/bootdevice/by-name/vbmetabak
+dtbo.img.bak            /dev/block/bootdevice/by-name/dtbobak
+vm-linux.img.bak        /dev/block/bootdevice/by-name/vm-linuxbak
+vm-system.img.bak       /dev/block/bootdevice/by-name/vm-systembak
 
 # For multiple file firmware images that differ from *.mbn and *.bin
 # you can specify filename.* to direct all files to the same location.
