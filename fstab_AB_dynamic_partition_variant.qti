@@ -58,7 +58,7 @@ system                      /system     ext4 ro,barrier=1,discard       wait,slo
 system_ext                  /system_ext ext4 ro,barrier=1,discard       wait,,slotselect,logical,first_stage_mount
 vendor                      /vendor   ext4 ro,barrier=1,discard         wait,slotselect,logical,first_stage_mount
 /dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev,discard wait,formattable,first_stage_mount
-/dev/block/by-name/userdata /data ext4 rw,inlinecrypt wait,latemount,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,metadata_encryption=aes-256-xts:wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption
+/dev/block/by-name/userdata /data ext4 rw,inlinecrypt,noatime,nosuid,nodev wait,latemount,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,metadata_encryption=aes-256-xts:wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption,check,quota,reservedsize=128M,formattable
 /dev/block/by-name/persist /mnt/vendor/persist ext4 rw defaults
 /dev/block/by-name/modem /vendor/firmware_mnt vfat ro,context=u:object_r:firmware_file:s0 defaults,slotselect
 /dev/block/by-name/bluetooth /vendor/bt_firmware vfat ro,context=u:object_r:bt_firmware_file:s0 defaults,slotselect
