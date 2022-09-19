@@ -220,7 +220,6 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := vendor/qcom/opensource/core-utils/
 
 # Display/Graphics
 PRODUCT_PACKAGES += \
-    android.hardware.configstore@1.1-service \
     android.hardware.broadcastradio@1.0-impl
 
 # MSM IRQ Balancer configuration file
@@ -297,9 +296,7 @@ PRODUCT_PACKAGES += android.hardware.health@2.1-service \
                     android.hardware.health@2.1-impl \
                     android.hardware.health@2.1-impl.recovery \
                     android.hardware.dumpstate@1.1-service.example \
-                    android.hardware.thermal@2.0-service.mock \
-                    android.hardware.light@2.0-impl \
-                    android.hardware.light@2.0-service
+                    android.hardware.thermal@2.0-service.mock
 
 #add vndservicemanager
 PRODUCT_PACKAGES += vndservicemanager
