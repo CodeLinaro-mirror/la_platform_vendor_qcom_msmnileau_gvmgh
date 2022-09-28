@@ -50,7 +50,7 @@
 -->
 
 <permissions>
-     <!-- No support of telephony -->
+    <!-- No support of telephony -->
     <unavailable-feature name="android.hardware.telephony" />
     <unavailable-feature name="android.hardware.telephony.cdma" />
     <unavailable-feature name="android.hardware.telephony.gsm" />
@@ -68,9 +68,15 @@
     <unavailable-feature name="android.hardware.sensor.stepcounter" />
     <unavailable-feature name="android.hardware.sensor.stepdetector" />
 
-   <!-- No portrait support-->
+    <!-- No portrait support-->
     <unavailable-feature name="android.hardware.screen.portrait" />
-   <!--No picture in Picture support-->
-   <unavailable-feature name="android.software.picture_in_picture" />
+    <!--No picture in Picture support-->
+    <unavailable-feature name="android.software.picture_in_picture" />
+    <!-- No backup feature -->
+    <unavailable-feature name="android.software.backup" />
+    <!-- No Managed Users -->
+    <unavailable-feature name="android.software.managed_users" />
+    <!-- No Location Provider -->
+    <unavailable-feature name="android.hardware.location.network" />
 </permissions>
 
