@@ -67,6 +67,7 @@
     <unavailable-feature name="android.hardware.sensor.relative_humidity" />
     <unavailable-feature name="android.hardware.sensor.stepcounter" />
     <unavailable-feature name="android.hardware.sensor.stepdetector" />
+    <unavailable-feature name="android.hardware.se.omapi.uicc" />
 
     <!-- No portrait support-->
     <unavailable-feature name="android.hardware.screen.portrait" />
