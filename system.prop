@@ -85,9 +85,6 @@ persist.vendor.btstack.enable.splita2dp=false
 persist.vendor.service.bdroid.sibs=false
 persist.bt.clock_boottime_alarm=false
 
-#Enable BT always power on
-persist.vendor.service.bdroid.soc.alwayson=true
-
 #system prop for Hardware type Automotive
 ro.hardware.type=automotive
 
