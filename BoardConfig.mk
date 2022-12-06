@@ -148,7 +148,7 @@ TARGET_USES_QCOM_BSP := false
 
 #BOARD_KERNEL_CMDLINE := console=ttyAMA0 earlycon=pl011,0x1c090000 debug user_debug=31 loglevel=9 print-fatal-signals=1 androidboot.console=ttyAMA0 androidboot.hardware=qcom androidboot.selinux=enforcing androidboot.memcg=1 init=/init swiotlb=2048 androidboot.usbcontroller=a600000.dwc3 androidboot.recover_usb=1 androidboot.serialno=1234567
 
-BOARD_KERNEL_CMDLINE := consoleblank=0 console=hvc0,115200 rw rootwait init=/init swiotlb=8192 rcupdate.rcu_expedited=1 rcu_nocbs=0-7 cgroup.memory=nokmem,nosocket androidboot.hardware=qcom user_debug=31 print-fatal-signals=1 no_console_suspend firmware_class.path=/vendor/firmware_mnt/image androidboot.usbcontroller=a600000.dwc3 androidboot.recover_usb=1 kpti=0 pcie_ports=compat androidboot.selinux=enforcing ssbd=force-off androidboot.verifiedbootstate=orange
+BOARD_KERNEL_CMDLINE := consoleblank=0 console=hvc0,115200 rw rootwait init=/init swiotlb=8192 rcupdate.rcu_expedited=1 rcu_nocbs=0-7 cgroup.memory=nokmem,nosocket androidboot.hardware=qcom user_debug=31 print-fatal-signals=1 no_console_suspend firmware_class.path=/vendor/firmware_mnt/image androidboot.usbcontroller=a600000.dwc3 androidboot.recover_usb=1 kpti=0 pcie_ports=compat androidboot.selinux=enforcing ssbd=force-off androidboot.verifiedbootstate=orange of_devlink=0
 
 BOARD_EGL_CFG := device/qcom/$(TARGET_BOARD_PLATFORM)/egl.cfg
 
