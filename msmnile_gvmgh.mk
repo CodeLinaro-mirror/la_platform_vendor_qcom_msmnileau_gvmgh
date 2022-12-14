@@ -77,7 +77,11 @@ PRODUCT_MODEL := msmnile_gvmgh for arm64
 ifeq ($(strip $(TARGET_BUILD_VARIANT)),user)
     TARGET_HAS_DIAG_ROUTER := false
 else
+  ifeq (diag,$(findstring diag, $(PRODUCT_PROPERTY_OVERRIDES)))
     TARGET_HAS_DIAG_ROUTER := true
+  else
+    TARGET_HAS_DIAG_ROUTER := false
+  endif
 endif
 
 # Sensor conf files
