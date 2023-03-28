@@ -79,5 +79,9 @@
     <unavailable-feature name="android.software.managed_users" />
     <!-- No Location Provider -->
     <unavailable-feature name="android.hardware.location.network" />
+    <!-- No camera and flashlight support -->
+    <unavailable-feature name="android.hardware.camera" />
+    <unavailable-feature name="android.hardware.camera.front" />
+    <unavailable-feature name="android.hardware.camera.flash" />
 </permissions>
 
