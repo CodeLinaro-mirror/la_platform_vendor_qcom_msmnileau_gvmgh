@@ -73,6 +73,9 @@ PRODUCT_DEVICE := msmnile_gvmgh
 PRODUCT_BRAND := qti
 PRODUCT_MODEL := msmnile_gvmgh for arm64
 
+PRODUCT_PROPERTY_OVERRIDES += \
+   ro.incremental.enable=yes
+
 # diag-router
 ifeq ($(strip $(TARGET_BUILD_VARIANT)),user)
     TARGET_HAS_DIAG_ROUTER := false
